@@ -219,7 +219,7 @@
 
   function streetPerson(gx, gy, index) {
     const seed = hash(gx, gy, index + 903);
-    const types = ["neighbor", "courier", "student", "shopper", "criminal", "dog", "cat"];
+    const types = ["neighbor", "courier", "shopper", "criminal", "dog", "cat"];
     const type = randomFrom(seed, types);
     const x = gx * CELL + 100 + hash(gx, gy, index + 6) % 360;
     const y = gy * CELL + 100 + hash(gx, gy, index + 13) % 360;
@@ -1262,11 +1262,11 @@
       hospital: ["doctor", "nurse", "patient"], police: ["police", "neighbor"], school: ["teacher", "student", "student", "student"],
       shop: ["shopkeeper", "neighbor"], weapon: ["shopkeeper", "neighbor"], cafe: ["barista", "neighbor"],
       home: ["neighbor"], bank: ["clerk", "neighbor"], office: ["worker", "worker"], apartment: ["neighbor", "neighbor"],
-      library: ["librarian", "student"], museum: ["curator", "visitor"], zoo: ["zookeeper", "animal", "animal"],
+      library: ["librarian", "visitor"], museum: ["curator", "visitor"], zoo: ["zookeeper", "animal", "animal"],
       shelter: ["volunteer", "neighbor"], farm: ["farmer", "courier"], cabin: ["neighbor"],
       electronics: ["shopkeeper", "customer"], hardware: ["shopkeeper", "customer"], hotel: ["receptionist", "guest"],
       fire: ["firefighter"], garage: ["mechanic", "customer"], warehouse: ["worker", "courier"],
-      park: ["neighbor", "student"], nightclub: ["bouncer", "neighbor"]
+      park: ["neighbor", "visitor"], nightclub: ["bouncer", "neighbor"]
     };
     const list = roles[building.type] || ["neighbor"];
     return list.map((role, i) => ({
