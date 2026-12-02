@@ -1873,6 +1873,7 @@
 
   function teleportHome() {
     if (!player.homeUnlocked) return;
+    closeDialog();
     currentInterior = null;
     player.vehicleMode = false;
     const home = getBuilding(0, 0, 0);
@@ -1948,8 +1949,13 @@
     const key = event.key.toLowerCase();
     if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) event.preventDefault();
     if (!dialog.classList.contains("hidden")) {
-      if (key === "escape") closeDialog();
-      return;
+      if (key === "escape") {
+        closeDialog();
+        return;
+      }
+      const isMovementKey = ["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key);
+      if (!isMovementKey || event.target === chatInput) return;
+      closeDialog();
     }
     keys.add(key);
     if (event.repeat) return;
