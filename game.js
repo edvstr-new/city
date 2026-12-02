@@ -22,6 +22,7 @@
   const CELL = 560;
   const ROAD = 84;
   const DISTRICT_BLOCKS = 50;
+  const SPAWN_POSITION = { x: 70, y: 310 };
   const CAPACITY = 8;
   const BUILDING_NAMES = {
     home: ["Maple House", "Little Brick House", "Juniper Place", "Corner Cottage", "Sunny Side Home", "The Green Door", "Oak Street Home"],
@@ -114,7 +115,7 @@
   };
 
   const player = {
-    x: 190, y: 310, health: 100, cash: 45, wanted: 0, inventory: [],
+    x: SPAWN_POSITION.x, y: SPAWN_POSITION.y, health: 100, cash: 45, wanted: 0, inventory: [],
     ammo: 0, phone: false, phoneNumber: "",
     vehicle: null, vehicleMode: false,
     outfit: 0, speed: 190, facing: "down", homeUnlocked: false,
@@ -839,7 +840,7 @@
     bullets = bullets.filter(bullet => bullet.team !== "police");
     currentInterior = null;
     player.vehicleMode = false;
-    player.x = 190; player.y = 310;
+    player.x = SPAWN_POSITION.x; player.y = SPAWN_POSITION.y;
     hitCooldown = 1.5;
     toast("The police caught you. You paid a fine and lost your contraband.");
     updateUI();
@@ -1010,7 +1011,7 @@
     player.health = 100;
     currentInterior = null;
     player.vehicleMode = false;
-    player.x = 190; player.y = 310;
+    player.x = SPAWN_POSITION.x; player.y = SPAWN_POSITION.y;
     cops = [];
     player.wanted = 0;
     bullets = [];
