@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10191c">
+    <title>Sidewalk Stories</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="city" aria-label="Top-down city game"></canvas>
+      <header class="hud">
+        <div class="brand"><span class="brand-mark">✳</span><div><strong>BLOCK BY BLOCK</strong><small>an open-city story</small></div></div>
+        <div class="status">
+          <span id="cash">💵 $0</span><span id="health">♥ 100</span><span id="wanted">☆☆☆☆☆</span>
+        </div>
+      </header>
+      <aside class="objective">
+        <span class="eyebrow">YOUR NEXT MOVE</span>
+        <strong id="objective-title">Find someone to talk to</strong>
+        <small id="objective-detail">Walk up to a person and press E.</small>
+        <div class="map-coords" id="district">DOWNTOWN · BLOCK 0, 0</div>
+      </aside>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <section class="dialog hidden" id="dialog" aria-modal="true" role="dialog" aria-labelledby="dialog-title">
+        <button class="close" id="dialog-close" aria-label="Close">×</button>
+        <span class="eyebrow">CITY LIFE</span>
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-text"></p>
+        <form id="chat-box" class="chat-box hidden">
+          <label for="chat-input">Say something to this adult NPC</label>
+          <div class="chat-entry">
+            <input id="chat-input" type="text" maxlength="100" autocomplete="off" placeholder="Type a message…">
+            <button type="submit">Send</button>
+          </div>
+        </form>
+        <div id="phone-map" class="phone-map hidden" aria-label="Phone city map"></div>
+        <div id="dialog-actions" class="dialog-actions"></div>
+      </section>
+      <footer class="controls">
+        <span><kbd>WASD</kbd> move / drive</span><span><kbd>E</kbd> talk / enter / drive</span><span><kbd>Click / Space</kbd> fire</span><span><kbd>G</kbd> outfit</span><span><kbd>Q</kbd> crew heist</span>
+        <span class="footer-actions">
+          <button id="inventory-button">🎒 Inventory <b id="inventory-count">0/8</b></button>
+          <button id="phone-button" disabled>▣ <span>Phone needed</span></button>
+          <button id="vehicle-button" disabled>🚙 <span>No vehicle</span></button>
+          <button id="home-button" class="home-button" disabled>⌂ <span>House locked</span></button>
+        </span>
+      </footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
